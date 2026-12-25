@@ -1,184 +1,159 @@
-[![MIT License](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Next.js 16](https://img.shields.io/badge/Next.js-16-black)](https://nextjs.org)
-[![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)](https://react.dev)
+# Storefront
 
-# Spree Storefront
+Storefront is an open-source online shop website for businesses that use Spree Commerce. It provides everything shoppers see and use, from browsing products to paying for an order and checking its status.
 
-A production-ready, headless ecommerce storefront for [Spree Commerce](https://spreecommerce.org), built with Next.js 16, React 19, and the [Spree REST API](https://spreecommerce.org/docs/api-reference). Open source (MIT) and free to customize.
+It works together with a Spree Commerce server, which manages the products, prices, stock and orders. You can change the design and features freely because you have the full source code.
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/spree/storefront)
+## What problem does it solve?
 
-[Live Demo](https://demo.spreecommerce.org) | [Quickstart Docs](https://spreecommerce.org/docs/developer/storefront/nextjs/quickstart) | [TypeScript SDK](https://www.npmjs.com/package/@spree/sdk)
+Building an online shop from scratch takes a long time. Product pages, carts, checkout, payments and customer accounts all have to work reliably before the first sale.
 
-> **You are on `6-0-dev`.** This branch tracks the unreleased Spree 6.0 Store API and SDK, so it can break as those change. For a stable storefront to fork or deploy, use `main`. This branch merges into `main` at the 6.0 release.
+Storefront provides these parts ready to adapt to your brand. This offers three benefits:
 
-## Why This Storefront
+- **A faster start**: begin with a working shop instead of a blank page.
+- **Freedom to customize**: change the look, layout and features without the limits of a fixed theme.
+- **One website for several markets**: serve different countries, currencies and languages from the same installation.
 
-**TypeScript SDK.** [@spree/sdk](https://www.npmjs.com/package/@spree/sdk) is an official typed client for every Store API endpoint (OpenAPI 3.0 documented). Autocomplete and type safety in your editor, no codegen step to maintain.
+## Key features
 
-**DTC and B2B out of the box** run both DTC and B2B (wholesale portal) from a single instance powered by [Spree Channels](https://spreecommerce.org/docs/developer/core-concepts/channels), with exclusive customer group pricing and product gating.
+### Shopping
 
-**Multi-region out of the box.** Country, currency, and language switching via URL segments (`/us/en/`, `/de/de/`, `/uk/en/`), powered by [Spree Markets](https://spreecommerce.org/docs/developer/core-concepts/markets). Distinct selling regions bundling geography, currency, and locale in a single store.
+- **Product browsing**: shoppers can explore categories, search, sort, and filter by price, availability and options such as size or color.
+- **Product pages**: show images, descriptions, prices and available options.
+- **Shopping cart**: add products, change quantities and remove items. The cart is remembered between visits for up to 30 days.
 
-**One-page checkout.** Guest and authenticated users, multi-shipment, coupon codes, gift cards, and store credit. Stripe, PayPal, and Adyen via Payment Sessions. Card data never touches your server. [Swap providers](https://spreecommerce.org/docs/developer/core-concepts/payments) easily.
+### Checkout and payment
 
-**Transactional emails.** Order confirmation, shipping notification, password reset. Built with react-email, sent via Resend, triggered by Spree webhooks.
+- **One-page checkout**: address, delivery and payment are completed on a single page.
+- **Guest or account checkout**: shoppers can buy without creating an account.
+- **Online payments**: accept payments through Stripe, PayPal or Adyen. Express options such as Apple Pay and Google Pay are available through Stripe.
+- **Offline payments**: support methods such as bank transfer or cash on delivery.
+- **Discounts and balances**: accept coupon codes, gift cards and store credit.
+- **Multiple shipments**: handle orders that are sent in more than one delivery.
 
-**MIT licensed.** Open source and free to use.
+### Customer accounts
 
-## Performance
+- **Order history**: customers can review past orders and their status.
+- **Saved details**: customers can manage their profile, addresses and saved payment methods.
+- **Gift cards**: customers can view the gift cards linked to their account.
+- **Personal data requests**: customers can confirm a request about their personal data through a link sent by email.
 
-The live demo at [demo.spreecommerce.org](https://demo.spreecommerce.org) scores 98/100 on desktop and 88/100 on mobile for Performance on Google's Lighthouse audit, with five language versions served from the same deployment.
+### Wholesale
 
-| Lighthouse metric | Mobile | Desktop |
-|-------------------|--------|---------|
-| Performance | 88 | 98 |
-| Accessibility | 100 | 100 |
-| Best Practices | 100 | 100 |
-| SEO | 100 | 100 |
+An optional wholesale area lets you sell to business customers from the same website.
 
-No external performance plugins. No edge-side rendering hacks. The architecture is Next.js 16 App Router with React 19 Server Components, server-side data fetching via `@spree/sdk`, and Tailwind CSS 4.
+- **Applications and approval**: businesses apply for an account, and your team approves them in Spree.
+- **Restricted access**: require sign-in to enter, or show products but hide prices until the buyer signs in.
+- **Business pricing**: approved buyers see the prices set for them in Spree.
+- **Quick order**: buyers can order by product code without opening each product page.
 
-[Run the audit yourself on PageSpeed Insights](https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fdemo.spreecommerce.org)
+The wholesale area is hidden until you turn it on.
 
-## Features
+### Running and promoting the shop
 
-| Feature | Details |
-|---------|---------|
-| **Product Catalog** | Browse, search, filter products by categories, and use faceted navigation. Optional [Meilisearch integration](https://spreecommerce.org/docs/integrations/search/meilisearch) available |
-| **Product Details** | View product information with variant selection and media |
-| **Shopping Cart** | Add, update, and remove items with server-side state |
-| **One-page Checkout** | Guest visitors and signed-in users supported, multi-shipments supported natively, Coupon Codes, Gift Cards, Store Credit |
-| **Stripe/Adyen/PayPal payments** | native Stripe/Adyen/Paypal payment support with their SDKs, PCI-Compliant, 3DS-Secure, use Credit Cards, Apple Pay, Google Pay, Klarna, Affirm, SEPA payments |
-| **Customer Account** | Full account management: Profile management, Order history with detailed order view, Address book (create, edit, delete), Gift Cards and Store Credit, Saved payment methods |
-| **Wholesale portal** | Storefront gating, per-customer pricing and product availability, account approval workflows |
-| **Multi-Region Support** | Country, currency, and language switching via URL segments, powered by [Spree Markets](https://spreecommerce.org/docs/developer/core-concepts/markets) |
-| **Responsive Design** | Mobile-first Tailwind CSS styling |
-| **Google Tag Manager** and **Google Analytics 4 Ecommerce events** | tracking supported natively |
-| **Store Policies** | Policy pages fetched from Spree API, with consent checkboxes on registration and guest checkout |
-| **SEO-ready** | meta tags, JSON-LD, OpenGraph — all built in |
-| **Error Tracking** | Sentry integration for both server-side and client-side error monitoring with source maps |
+- **Countries and languages**: show the right currency and language for each market. Text is included in English, German, Spanish, French and Polish.
+- **Customer email**: send messages for order confirmation, cancellation, shipment and password reset.
+- **Search engine support**: page titles, descriptions, product data and a sitemap are generated automatically.
+- **Measurement**: connect Google Tag Manager to record shopping activity, and Sentry to detect errors.
+- **Store policies**: display policies managed in Spree and ask customers to accept them.
 
-## Technology
+## How does it work?
 
-| Technology | Role |
-|------------|------|
-| **Next.js 16** | App Router, Server Actions, Turbopack |
-| **React 19** | Latest React with improved Server Components |
-| **Tailwind CSS 4** | Utility-first styling |
-| **TypeScript** | Full type safety |
-| **Sentry** | Error tracking and performance monitoring with source maps |
-| [@spree/sdk](https://spreecommerce.org/docs/developer/sdk/quickstart) | Official Spree Commerce SDK |
+Storefront is the part of the shop that customers see. Spree Commerce is the part that holds the business data and applies the rules. The two communicate through an API, which is a standard way for software to exchange information.
 
-## Architecture
+### When a shopper visits
 
-This starter follows a **server-first pattern**:
+1. **Open**: the shopper opens the website, and Storefront selects the country and language.
+2. **Request**: the Storefront server asks Spree for the products and prices for that market.
+3. **Display**: Storefront builds the page and sends it to the shopper's browser.
 
-1. **Server-First Architecture** - All API calls happen server-side using Next.js Server Actions
-2. **httpOnly Cookies** - Auth tokens and cart tokens are stored securely
-3. **No Client-Side API Calls** - The Spree API key is never exposed to the browser
-4. **Cache Revalidation** - Uses Next.js cache tags for efficient updates
+### When a shopper places an order
 
-```
-Browser → Server Action → @spree/sdk → Spree API
-         (with httpOnly cookies via src/lib/spree helpers)
-```
+1. **Cart**: the shopper adds products, and Spree calculates the prices.
+2. **Details**: the shopper enters an address and chooses a delivery method. Spree updates the delivery cost, tax and total.
+3. **Payment**: the shopper pays through the selected payment service.
+4. **Order**: Storefront asks Spree to complete the order. Spree checks that it can be placed, for example that the items are in stock.
+5. **Confirmation**: the shopper sees the order confirmation page. If email is configured, Spree notifies Storefront, which sends a confirmation message.
 
-Project structure, the `src/lib/data/` server actions, and the JWT-in-httpOnly-cookie auth flow are covered in the [Architecture guide](https://spreecommerce.org/docs/developer/storefront/nextjs/architecture).
+## Who does what?
 
-## Getting Started
+| Part | Role |
+| --- | --- |
+| Storefront (this repository) | Displays the shop, cart, checkout and customer account pages, and sends customer email. |
+| Spree Commerce | Stores and manages products, prices, stock, customers, orders, taxes and delivery options. |
+| Payment service | Processes the payment and handles card details. |
+| Email service | Delivers messages to customers through Resend. |
 
-### Prerequisites
+Storefront has no database of its own. Products and orders are managed in the Spree administration screens.
 
-- Node.js 20+ (required for Next.js 16)
-- A running Spree Commerce 5.4+
+## Security and customer data
 
-### Installation
+- **Card details**: customers enter card details in fields provided by the payment service, so they do not pass through the Storefront server.
+- **Sign-in information**: sign-in and cart details are kept in protected cookies that scripts in the browser cannot read.
+- **Verified notifications**: messages from Spree are checked for a valid signature before any email is sent.
+- **Error reports**: personal data is not included in Sentry reports by default. Turn it on only if your privacy policy allows it.
 
-**Recommended — scaffold a full project.** [`create-spree-app`](https://spreecommerce.org/docs/developer/create-spree-app/quickstart) sets up a Spree backend, this storefront, and the `spree` CLI together, with the storefront's environment wired to the backend automatically:
+Measurement tools may require visitor consent in some countries. You are responsible for obtaining it.
 
-```bash
-npx create-spree-app my-store
-```
+## Getting started
 
-The storefront lands in `apps/storefront/`.
+You need Node.js 22, pnpm 10 and a running Spree Commerce server.
 
-**Standalone.** To run the storefront on its own against an existing Spree backend, or to work on this repo directly
-
-1. Install dependencies:
-
-    ```bash
-    pnpm install
-    ```
-
-2. Copy the environment file and configure:
-
-    ```bash
-    cp .env.local.example .env.local
-    ```
-
-3. Update `.env.local` with your Spree API credentials:
-
-    ```env
-    SPREE_API_URL=http://localhost:3000
-    SPREE_PUBLISHABLE_KEY=your_publishable_api_key_here
-    ```
-
-> Note: These are server-side only variables (no `NEXT_PUBLIC_` prefix needed).
-
-These two are all you need to boot. Optional variables cover analytics, error tracking, the wholesale portal, transactional emails, and SEO — see the [Environment Variables reference](https://spreecommerce.org/docs/developer/storefront/nextjs/environment-variables), or copy `.env.example`, which lists them all with inline comments.
-
-### Development
+1. Install the required packages.
 
 ```bash
-pnpm run dev
+pnpm install
 ```
 
-Open [http://localhost:3001](http://localhost:3001) in your browser.
+2. Copy the file .env.local.example and name the copy .env.local.
+3. Enter the address of your Spree server and its publishable key.
 
-#### Working against a local SDK
+```env
+SPREE_API_URL=your_spree_server_address
+SPREE_PUBLISHABLE_KEY=your_publishable_key
+```
 
-To develop against unreleased Store API features, point the storefront at a `@spree/sdk` build from a [Spree monorepo](https://github.com/spree/spree) checkout instead of the published package:
+4. Start the website.
 
 ```bash
-SPREE_SDK_PATH=/path/to/spree/packages/sdk pnpm install --no-frozen-lockfile
+pnpm dev
 ```
 
-`.pnpmfile.cjs` redirects the dependency at the local path only when `SPREE_SDK_PATH` is set, so the default install is unaffected and nothing local ever reaches `package.json`. Two things follow from it copying the package rather than symlinking it (this project pins module resolution to its own directory, so a symlink outside it would not resolve): build the SDK first (`pnpm build` in the monorepo), and re-run the install above after each rebuild to pick the new build up. The install also rewrites `pnpm-lock.yaml` with the local path — do not commit that change.
+5. Open localhost:3001 in your browser.
 
-From a Spree monorepo worktree, `pnpm wt:storefront` does all of this for you, including the API URL and publishable key.
+Products appear once they have been added and published in Spree.
 
-#### HTTPS Development (Apple Pay / Google Pay)
+## Optional settings
 
-Testing Apple Pay / Google Pay locally needs a public HTTPS URL (Stripe verifies the payment method domain from the internet). See [Wallet Payments in Development](https://spreecommerce.org/docs/developer/storefront/nextjs/wallet-payments) for the Cloudflare Tunnel setup.
+Add these settings when you need the related feature. The file .env.example explains each one.
 
-### Production Build
+| Feature | What it needs |
+| --- | --- |
+| Card payments through Stripe | A Stripe publishable key, and Stripe set up in Spree |
+| PayPal or Adyen payments | The payment method set up in Spree |
+| Customer email | A Resend API key, a sender address and a webhook created in Spree |
+| Wholesale area | The code of a wholesale channel created in Spree |
+| Shopping measurement | A Google Tag Manager ID |
+| Error monitoring | A Sentry account |
+| Shop name and search descriptions | Your shop's name, address and description |
 
-```bash
-pnpm run build
-pnpm start
-```
+## Before opening your shop
 
-### Testing
+- Replace the sample name, images and text with your own.
+- Set the public website address, default country and default language.
+- Set up markets, taxes, delivery methods and store policies in Spree.
+- Place test orders using the payment service's test mode, including failed payments and refunds.
+- Confirm that each customer email arrives and shows the correct information.
+- Use HTTPS on the live website.
 
-Unit and integration tests run through Vitest (`pnpm test`); end-to-end tests run through Playwright against a real Spree backend in Docker (`pnpm run e2e:up && pnpm run test:e2e`). See the [Testing guide](https://spreecommerce.org/docs/developer/storefront/nextjs/testing) for the full E2E setup, Stripe test keys, CI, and running against your own backend.
+You can run the website on Vercel, with Docker, or on any server that supports Node.js. A Docker build needs access to your Spree server because some pages are prepared during the build.
 
-## Multi-Region
+## Version note
 
-Multiple countries, currencies, and languages from one deployment via `/{country}/{locale}` URL segments and edge middleware. See the [Multi-Region guide](https://spreecommerce.org/docs/developer/storefront/nextjs/multi-region).
-
-## Customization
-
-The storefront ships in your project — restyle with Tailwind CSS, swap components in `src/components/`, and adjust the server actions in `src/lib/data/`. See the [Customization guide](https://spreecommerce.org/docs/developer/storefront/nextjs/customization).
-
-## Transactional Emails
-
-The storefront can render and send its own order, shipment, and account emails with [react-email](https://react.email) and [Resend](https://resend.com), driven by Spree webhooks. See the [Transactional Emails guide](https://spreecommerce.org/docs/developer/storefront/nextjs/emails).
-
-## Deployment
-
-Deploy to Vercel, Docker (a multi-stage `Dockerfile` ships at the repo root), or any Node.js host. See the [Deployment guide](https://spreecommerce.org/docs/developer/storefront/nextjs/deployment).
+This repository is based on a development version prepared for Spree 6.0. Check that it is compatible with your Spree server, and test it thoroughly before using it for a live shop.
 
 ## License
 
-MIT
+This project is released under the MIT license. You may use, modify and distribute it, including for commercial purposes, as long as you keep the copyright and license notice.
+
+It is based on the Spree Storefront project by Spree Commerce. The Spree Commerce server is separate software with its own license.
